@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# uv / venv
+.venv/
+uv.lock
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# dbt
+dbt/hr_analytics/target/
+dbt/hr_analytics/dbt_packages/
+dbt/hr_analytics/logs/
+
+# Dagster
+dagster_home/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+terraform/*.tfvars
+terraform/.terraform.lock.hcl
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Data
+data/
