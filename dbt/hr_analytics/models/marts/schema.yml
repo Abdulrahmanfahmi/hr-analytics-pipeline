@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fact_job_ads
+    description: "Fact table with all job ads"
+    columns:
+      - name: job_ad_id
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_occupation
+    description: "Occupation dimension"
+    columns:
+      - name: occupation_key
+        tests:
+          - not_null
+          - unique
+
+  - name: dim_location
+    description: "Location dimension"
+    columns:
+      - name: location_key
+        tests:
+          - not_null
+
+  - name: dim_employer
+    description: "Employer dimension"
+    columns:
+      - name: employer_key
+        tests:
+          - not_null
+
+  - name: dim_employment_type
+    description: "Employment type dimension"
+    columns:
+      - name: employment_type_key
+        tests:
+          - not_null

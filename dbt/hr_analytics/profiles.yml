@@ -1,0 +1,7 @@
+hr_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "../../dlt/data/hr_analytics.duckdb"
+      schema: marts
