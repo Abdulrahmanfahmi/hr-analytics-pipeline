@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir dagster dagster-webserver dagster-dbt dbt-duckdb dlt[duckdb] requests python-dotenv duckdb
+
+COPY dagster/ ./dagster/
+COPY dlt/ ./dlt/
+COPY dbt/ ./dbt/
+
+ENV DAGSTER_HOME=/app/dagster_home
+RUN mkdir -p /app/dagster_home
+
+EXPOSE 3000
+
+CMD ["dagster", "dev", "-m", "hr_analytics", "-d", "dagster", "--host", "0.0.0.0", "--port", "3000"]
