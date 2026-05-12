@@ -3,5 +3,5 @@ hr_analytics:
   outputs:
     dev:
       type: duckdb
-      path: "../../dlt/data/hr_analytics.duckdb"
+      path: "/Users/abdulrahmanfahmi/Documents/egna projekt/hr-analytics-pipeline/dlt/data/hr_analytics.duckdb"
       schema: marts

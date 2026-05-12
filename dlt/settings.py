@@ -1,4 +1,3 @@
-
 OCCUPATION_FIELDS = [
     {
         "concept_id": "apaJ_2ja_LuF",

@@ -1,5 +1,3 @@
-# dlt/jobtech_pipeline.py
-
 import dlt
 import requests
 import os
@@ -9,9 +7,7 @@ from settings import OCCUPATION_FIELDS, JOBTECH_API_URL, ADS_PER_FIELD, DUCKDB_P
 
 @dlt.resource(name="job_ads", write_disposition="replace")
 def fetch_job_ads():
-    """Fetch job ads from JobTech API for all occupation fields."""
     headers = {"accept": "application/json"}
-
     for field in OCCUPATION_FIELDS:
         print(f"Hämtar annonser för: {field['label']}...")
         params = {
@@ -19,13 +15,11 @@ def fetch_job_ads():
             "limit": ADS_PER_FIELD,
             "offset": 0,
         }
-
         response = requests.get(JOBTECH_API_URL, headers=headers, params=params)
         response.raise_for_status()
         data = response.json()
         hits = data.get("hits", [])
         print(f"  → {len(hits)} annonser hittade")
-
         for hit in hits:
             yield {
                 "id":                       hit.get("id"),
@@ -66,12 +60,10 @@ def fetch_job_ads():
 
 if __name__ == "__main__":
     os.makedirs("data", exist_ok=True)
-
     pipeline = dlt.pipeline(
         pipeline_name="jobtech_pipeline",
         destination=dlt.destinations.duckdb(DUCKDB_PATH),
         dataset_name="raw",
     )
-
     load_info = pipeline.run(fetch_job_ads())
     print(load_info)
