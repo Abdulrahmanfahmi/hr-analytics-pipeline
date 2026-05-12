@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_job_ads
+    description: "Staged job ads from JobTech API via dlt"
+    columns:
+      - name: job_ad_id
+        description: "Unique job ad ID"
+        tests:
+          - not_null
+          - unique
+      - name: headline
+        tests:
+          - not_null
+      - name: occupation_field_label
+        tests:
+          - not_null
