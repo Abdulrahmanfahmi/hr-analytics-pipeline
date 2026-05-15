@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  dlt:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dlt
+    volumes:
+      - duckdb_data:/app/dlt/data
+    restart: "no"
+
+  dagster:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.dagster
+    volumes:
+      - duckdb_data:/app/dlt/data
+    ports:
+      - "3000:3000"
+    depends_on:
+      - dlt
+    restart: unless-stopped
+
+  streamlit:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.streamlit
+    volumes:
+      - duckdb_data:/app/dlt/data
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+volumes:
+  duckdb_data:
